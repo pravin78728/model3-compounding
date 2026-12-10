@@ -62,7 +62,7 @@ prices = {k: float(v) for k, v in prices.items()}
 
 # Nifty500 regime
 cur.execute("""SELECT date, close_price FROM prices
-    WHERE symbol='NIFTY500_IDX' AND date >= %s ORDER BY date""",
+    WHERE symbol='NIFTYBEES' AND date >= %s ORDER BY date""",
     (today - timedelta(days=400),))
 idx_rows = [(d, float(p)) for d, p in cur.fetchall()]
 
@@ -76,8 +76,8 @@ regime = 'UNKNOWN'
 if idx_rows:
     rd_idx = idx_rows[-1][0]
     p_now = idx_rows[-1][1]
-    p_200 = [p for d,p in idx_rows if d >= rd_idx-timedelta(days=200) and d <= rd_idx]
-    p_12m = [p for d,p in idx_rows if d >= rd_idx-timedelta(days=375) and d <= rd_idx-timedelta(days=350)]
+    p_200 = [p for d,p in idx_rows if d >= rd_idx-timedelta(days=290) and d <= rd_idx]
+    p_12m = [p for d,p in idx_rows if d >= rd_idx-timedelta(days=400) and d <= rd_idx-timedelta(days=370)]
     dma200 = np.mean(p_200) if p_200 else None
     p_12m_v = p_12m[0] if p_12m else None
     if dma200 and p_12m_v:
